@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
+    // Configure Tailwind theme tokens and typography for Simple Tech Solutions
     tailwind.config = {
       theme: {
         extend: {
@@ -34,6 +35,7 @@
   </script>
 
   <style>
+    /* Base dark surface and subtle technical grid background */
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: #0F1115;
@@ -49,7 +51,7 @@
       overflow: hidden;
     }
 
-    /* 6-Second Corporate Intro Screen with Slow Dissolve Transition */
+    /* Corporate Intro Screen with Slow Dissolve Transition */
     #intro-splash {
       position: fixed;
       inset: 0;
@@ -281,6 +283,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 22%;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -299,7 +302,7 @@
       border-color: #464E63;
     }
 
-    /* Secret 5-second hold-to-delete button */
+    /* Hold-to-delete review control */
     .secret-hold-btn {
       position: relative;
       overflow: hidden;
@@ -378,7 +381,7 @@
 </head>
 <body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden intro-active">
 
-  <!-- 6-Second Professional Intro Splash Screen with Slow Disappearing Transition -->
+  <!-- Corporate Intro Splash Screen with Slow Disappearing Transition -->
   <div id="intro-splash" role="dialog" aria-label="Simple Tech Solutions Introduction" class="no-print">
     <!-- Top Status Bar -->
     <div class="absolute top-6 inset-x-6 max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium uppercase tracking-widest text-zinc-400">
@@ -426,7 +429,7 @@
         <span class="px-2.5 py-1 rounded bg-[#161A23] border border-[#2A3142]">Enterprise HRIS</span>
       </div>
 
-      <!-- 6-Second Progress Indicator -->
+      <!-- Progress Indicator -->
       <div class="mt-8 flex flex-col items-center gap-2">
         <div class="intro-progress-track">
           <div class="intro-progress-fill"></div>
@@ -707,26 +710,26 @@
       </div>
     </section>
 
-    <!-- 3. Core Services & Technical Capabilities (With Service Image Displays + Rack Management) -->
+    <!-- 3. Core Services & Technical Capabilities -->
     <section id="services" class="space-y-6 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Technical Scope</span>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Core Services &amp; Technical Capabilities</h2>
         </div>
-        <span class="text-xs font-medium text-zinc-400">Core Disciplines</span>
+        <span class="text-xs font-medium text-zinc-400">7 Core Disciplines</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Service 1 -->
+        <!-- Service 3: Hospitality & Retail POS/ERP Ecosystems (Office operations setting with African-skinned professional) -->
         <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
           <div>
             <div class="service-image-frame">
               <img
-                src="img/service-network.jpg"
-                alt="Network Infrastructure and Security Architecture"
+                src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=900&q=80"
+                alt="Black operations specialist working in a modern office operations setting coordinating POS and ERP systems"
                 loading="lazy"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80';"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=900&q=80';"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
               <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-amber-400">
@@ -750,7 +753,7 @@
           </div>
         </article>
 
-        <!-- Service 2: Rack Management (Newly Added) -->
+        <!-- Service 2: Rack Management -->
         <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
           <div>
             <div class="service-image-frame">
@@ -782,15 +785,15 @@
           </div>
         </article>
 
-        <!-- Service 3 -->
+        <!-- Service 3: Hospitality & Retail POS/ERP Ecosystems (African-skinned professional imagery) -->
         <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
           <div>
             <div class="service-image-frame">
               <img
-                src="img/service-pos.jpg"
-                alt="Hospitality and Retail POS and ERP Ecosystems"
+                src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=900&q=80"
+                alt="Black hospitality and retail specialist operating a POS and ERP terminal"
                 loading="lazy"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80';"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=900&q=80';"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
               <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-amber-400">
@@ -878,15 +881,15 @@
           </div>
         </article>
 
-        <!-- Service 6 -->
+        <!-- Service 6: IT Governance & Standard Operating Procedures (SOPs) (African-skinned professional imagery) -->
         <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
           <div>
             <div class="service-image-frame">
               <img
-                src="img/service-governance.jpg"
-                alt="IT Governance and Standard Operating Procedures"
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+                alt="Black IT governance specialist reviewing compliance documentation and standard operating procedures"
                 loading="lazy"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80';"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=80';"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
               <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
@@ -1335,7 +1338,7 @@
       <div class="crosshatch-card rounded-2xl border border-[#282E3D] p-6 sm:p-8 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Corporate Contact</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">08 Corporate Contact</span>
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Simple Tech Solutions</h2>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-zinc-300">
               <span>
@@ -1386,11 +1389,11 @@
       </div>
     </section>
 
-    <!-- 9. Client Reviews, Ratings & Comments Section (Linked to simpletechdesk0@gmail.com Google Review Page + Author-Only Edit) -->
+    <!-- 9. Client Reviews, Ratings & Comments Section -->
     <section id="reviews" class="space-y-6 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Client Feedback &amp; Verification</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">09 Client Feedback &amp; Verification</span>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Ratings, Reviews &amp; Comments</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 no-print">
@@ -1503,7 +1506,7 @@
 
         <!-- Published Reviews & Comments Feed -->
         <div id="reviews-list" class="lg:col-span-7 space-y-4">
-          <!-- Rendered dynamically via JS with pre-populated client reviews + author-only edit permission -->
+          <!-- Rendered dynamically via JS -->
         </div>
       </div>
     </section>
@@ -1545,7 +1548,6 @@
 
   <script>
     // Official Google Business Review Configuration (simpletechdesk0@gmail.com)
-    // Replace GOOGLE_PLACE_ID with your exact Google Business Profile Place ID (ChIJ...) for direct 1-click star popup
     const GOOGLE_REVIEW_CONFIG = {
       accountEmail: 'simpletechdesk0@gmail.com',
       placeId: '',
@@ -1579,7 +1581,7 @@
       }
     }
 
-    // 6-Second Total Intro Sequence with Slow Disappearing Transition (4.35s active + 1.65s slow dissolve = 6.0s)
+    // Intro Splash Sequence with Slow Disappearing Transition
     let introDismissed = false;
     let introTimer = null;
     let statusStepTimer = null;
@@ -1620,6 +1622,7 @@
 
     introTimer = setTimeout(dismissIntro, 4350);
 
+    // Methodology phase deliverables data
     const phaseDeliverables = {
       1: {
         tag: 'PHASE 01 DELIVERABLE // INFRASTRUCTURE AUDIT & ARCHITECTURE DESIGN',
@@ -1648,6 +1651,7 @@
       }
     };
 
+    // Client deployment case details for modal inspection
     const clientCases = {
       'Sora Lagos': {
         sector: 'Hospitality and Dining',
@@ -1810,6 +1814,7 @@
       }
     }
 
+    // Track Record Filtering & Search
     let activeSector = 'all';
     let activeQuery = '';
 
@@ -1871,7 +1876,7 @@
       }
     }
 
-    // Reviews, Ratings & Comments Controller (With Author-Only Edit Permission)
+    // Reviews, Ratings & Comments Controller
     const STORAGE_KEY = 'sts_client_reviews_v1';
     const DELETED_KEY = 'sts_deleted_reviews_v1';
     const AUTHOR_TOKEN_KEY = 'sts_review_author_token_v1';
@@ -2093,7 +2098,6 @@
       showToast('Comment deleted after 5s hold');
     }
 
-    // 5-Second Click-and-Hold Controller for Each Review
     let activeHold = null;
 
     function cancelActiveHold() {
@@ -2390,7 +2394,6 @@
     }, { passive: true });
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Sync Google Review anchor URLs on load
       const gUrl = getGoogleReviewUrl();
       const headerLink = document.getElementById('google-review-header-link');
       const formLink = document.getElementById('google-review-form-link');
