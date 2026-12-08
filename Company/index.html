@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -15,9 +15,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Newsreader', 'serif'],
-            mono: ['IBM Plex Mono', 'monospace'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
           },
           colors: {
             paper: '#0F1115',
@@ -35,6 +35,7 @@
 
   <style>
     body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: #0F1115;
       color: #F4F4F5;
       background-image:
@@ -256,7 +257,7 @@
     }
 
     .logo-name-caption {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Inter', sans-serif;
       font-size: 0.65rem;
       font-weight: 600;
       letter-spacing: 0.04em;
@@ -264,6 +265,27 @@
       color: #E4E4E7;
       line-height: 1.2;
       text-align: center;
+    }
+
+    /* Service Card Image Display */
+    .service-image-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: #11141B;
+      border-bottom: 1px solid #282E3D;
+    }
+
+    .service-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .interactive-card:hover .service-image-frame img {
+      transform: scale(1.05);
     }
 
     /* Elevated interactive card hover */
@@ -354,12 +376,12 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden intro-active">
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden intro-active">
 
   <!-- 6-Second Professional Intro Splash Screen with Slow Disappearing Transition -->
   <div id="intro-splash" role="dialog" aria-label="Simple Tech Solutions Introduction" class="no-print">
     <!-- Top Status Bar -->
-    <div class="absolute top-6 inset-x-6 max-w-6xl mx-auto flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+    <div class="absolute top-6 inset-x-6 max-w-6xl mx-auto flex items-center justify-between text-[11px] font-medium uppercase tracking-widest text-zinc-400">
       <span class="inline-flex items-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         STS // INFRASTRUCTURE PROFILE
@@ -385,23 +407,23 @@
         </div>
       </div>
 
-      <div class="intro-kicker inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171B24] border border-[#2C3344] font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400 mb-3">
+      <div class="intro-kicker inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#171B24] border border-[#2C3344] text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-400 mb-3">
         Lagos, Nigeria &bull; Enterprise IT
       </div>
 
-      <h2 class="intro-title font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight">
+      <h2 class="intro-title text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
         Simple Tech Solutions
       </h2>
 
       <p class="intro-subtitle mt-2.5 text-sm sm:text-base text-zinc-300 font-normal max-w-md">
-        Transforming Your Infrastructure with <span class="text-white font-medium">Simple Tech</span> Solutions
+        Transforming Your Infrastructure with <span class="text-white font-semibold">Simple Tech</span> Solutions
       </p>
 
-      <div class="intro-pillars mt-6 flex flex-wrap items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-wider text-zinc-300">
+      <div class="intro-pillars mt-6 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium uppercase tracking-wider text-zinc-300">
         <span class="px-2.5 py-1 rounded bg-[#161A23] border border-[#2A3142]">LAN/WAN &amp; Dual-ISP</span>
+        <span class="px-2.5 py-1 rounded bg-[#161A23] border border-[#2A3142]">Rack Management</span>
         <span class="px-2.5 py-1 rounded bg-[#161A23] border border-[#2A3142]">POS / ERP</span>
         <span class="px-2.5 py-1 rounded bg-[#161A23] border border-[#2A3142]">Enterprise HRIS</span>
-        <span class="px-2.5 py-1 rounded bg-[#161A23] border border-[#2A3142]">IT Governance</span>
       </div>
 
       <!-- 6-Second Progress Indicator -->
@@ -409,7 +431,7 @@
         <div class="intro-progress-track">
           <div class="intro-progress-fill"></div>
         </div>
-        <span id="intro-status-text" class="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400">
+        <span id="intro-status-text" class="text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-400">
           Initializing Corporate Profile...
         </span>
       </div>
@@ -423,7 +445,7 @@
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none no-print">
     <div class="flex items-center gap-2.5 bg-zinc-950 text-zinc-100 border border-zinc-700 px-4 py-2.5 rounded-lg shadow-xl">
       <i class="fa-solid fa-check text-emerald-400 text-xs"></i>
-      <span id="toast-message" class="text-xs font-mono">Copied to clipboard</span>
+      <span id="toast-message" class="text-xs font-medium">Copied to clipboard</span>
     </div>
   </div>
 
@@ -432,23 +454,23 @@
     <div class="w-full max-w-xl rounded-2xl bg-[#171A21] border border-[#2E3444] shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
       <div class="hash-panel px-6 py-4 border-b border-[#2A2F3C] flex items-center justify-between gap-3">
         <div>
-          <span id="modal-sector" class="font-mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Sector</span>
-          <h3 id="modal-title" class="font-serif text-2xl font-semibold text-white mt-0.5">Organization Name</h3>
+          <span id="modal-sector" class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Sector</span>
+          <h3 id="modal-title" class="text-2xl font-bold text-white mt-0.5">Organization Name</h3>
         </div>
         <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-lg bg-[#1F2430] border border-[#343B4E] hover:bg-[#282F3E] text-zinc-200 flex items-center justify-center cursor-pointer" aria-label="Close modal">
           <i class="fa-solid fa-xmark text-xs"></i>
         </button>
       </div>
       <div class="p-6 space-y-4">
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#1E232E] border border-[#2E3546] font-mono text-[11px] text-zinc-200">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#1E232E] border border-[#2E3546] text-[11px] font-medium text-zinc-200">
           <i class="fa-solid fa-layer-group text-emerald-400"></i>
           <span id="modal-badge">Deployment Scope</span>
         </div>
         <p id="modal-body" class="text-sm text-zinc-300 leading-relaxed"></p>
         <div id="modal-tags" class="flex flex-wrap gap-2 pt-1"></div>
         <div class="pt-3 border-t border-[#262B38] flex flex-wrap items-center justify-between gap-3">
-          <span class="font-mono text-[11px] text-zinc-400">Simple Tech Solutions</span>
-          <a href="#contact" onclick="closeDetailModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors">
+          <span class="text-[11px] font-medium text-zinc-400">Simple Tech Solutions</span>
+          <a href="#contact" onclick="closeDetailModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-[11px] font-semibold uppercase tracking-wider transition-colors">
             Request Setup
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </a>
@@ -473,11 +495,11 @@
         </div>
         <div class="truncate">
           <span class="block text-sm font-bold tracking-tight text-white truncate">Simple Tech Solutions</span>
-          <span class="block text-[11px] font-mono text-zinc-400 uppercase tracking-wider truncate">Lagos, Nigeria</span>
+          <span class="block text-[11px] font-medium text-zinc-400 uppercase tracking-wider truncate">Lagos, Nigeria</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-5 text-xs font-mono uppercase tracking-wider text-zinc-300">
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-zinc-300">
         <a href="#overview" class="nav-link hover:text-white transition-colors">Overview</a>
         <a href="#services" class="nav-link hover:text-white transition-colors">Services</a>
         <a href="#methodology" class="nav-link hover:text-white transition-colors">Process</a>
@@ -487,20 +509,16 @@
         <a href="#contact" class="nav-link hover:text-white transition-colors">Contact</a>
       </nav>
 
-  <!--    <div class="flex items-center gap-2 shrink-0">
-        <button onclick="window.print()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#171A21] hover:bg-[#1F2430] text-zinc-100 border border-[#2D3342] text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer">
-          <i class="fa-solid fa-print text-zinc-300"></i>
-          <span class="hidden sm:inline">Print / PDF</span>
-        </button>
-        <button type="button" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-lg bg-[#171A21] border border-[#2D3342] text-zinc-100 flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
+      <div class="flex items-center gap-2 md:hidden shrink-0">
+        <button type="button" onclick="toggleMobileMenu()" class="w-9 h-9 rounded-lg bg-[#171A21] border border-[#2D3342] text-zinc-100 flex items-center justify-center cursor-pointer" aria-label="Toggle Menu">
           <i id="mobile-menu-icon" class="fa-solid fa-bars text-xs"></i>
         </button>
       </div>
-    </div> -->
+    </div>
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav" class="hidden md:hidden border-t border-[#242936] bg-[#14171F] px-4 py-3 space-y-2">
-      <div class="grid grid-cols-2 gap-2 font-mono text-xs uppercase tracking-wider text-zinc-200">
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-200">
         <a href="#overview" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-[#1C202B] hover:bg-[#242937]">01. Overview</a>
         <a href="#services" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-[#1C202B] hover:bg-[#242937]">03. Services</a>
         <a href="#methodology" onclick="closeMobileMenu()" class="px-3 py-2 rounded-lg bg-[#1C202B] hover:bg-[#242937]">05. Process</a>
@@ -519,13 +537,13 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8 space-y-4">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#1E232E] border border-[#2F3648] font-mono text-[11px] uppercase tracking-wider text-zinc-200">
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#1E232E] border border-[#2F3648] text-[11px] font-semibold uppercase tracking-wider text-zinc-200">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               Corporate Company Profile &bull; Lagos, Nigeria
             </span>
           </div>
 
-          <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.1]">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
             Simple Tech Solutions
           </h1>
 
@@ -534,17 +552,17 @@
           </p>
 
           <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-            Simple Tech Solutions is an enterprise IT infrastructure, systems engineering, and HRIS consultancy headquartered in Lagos, Nigeria. With over 5 years of proven organizational experience across network operations, full-lifecycle greenfield deployments (from initial installation to Go-Live), POS/ERP ecosystems, and enterprise HRIS administration, Simple Tech Solutions engineers resilient, high-uptime technology environments tailored for hospitality venues, hotels, and corporate enterprises.
+            Simple Tech Solutions is an enterprise IT infrastructure, systems engineering, and HRIS consultancy headquartered in Lagos, Nigeria. With over 5 years of proven organizational experience across network operations, structured rack engineering, full-lifecycle greenfield deployments (from initial installation to Go-Live), POS/ERP ecosystems, and enterprise HRIS administration, Simple Tech Solutions engineers resilient, high-uptime technology environments tailored for hospitality venues, hotels, and corporate enterprises.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button onclick="copyText('+234907 369 8153', 'Copied WhatsApp number +234907 369 8153')" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#14171F] hover:bg-[#1C202B] border border-[#2D3344] text-xs font-mono text-zinc-100 transition-colors cursor-pointer">
+            <button onclick="copyText('+234907 369 8153', 'Copied WhatsApp number +234907 369 8153')" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#14171F] hover:bg-[#1C202B] border border-[#2D3344] text-xs font-medium text-zinc-100 transition-colors cursor-pointer">
               <i class="fa-brands fa-whatsapp text-emerald-400"></i>
               +234907 369 8153
               <i class="fa-regular fa-copy text-[11px] text-zinc-400"></i>
             </button>
 
-            <button onclick="copyText('simpletechdesk0@gmail.com', 'Copied simpletechdesk0@gmail.com')" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#14171F] hover:bg-[#1C202B] border border-[#2D3344] text-xs font-mono text-zinc-100 transition-colors cursor-pointer">
+            <button onclick="copyText('simpletechdesk0@gmail.com', 'Copied simpletechdesk0@gmail.com')" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#14171F] hover:bg-[#1C202B] border border-[#2D3344] text-xs font-medium text-zinc-100 transition-colors cursor-pointer">
               <i class="fa-regular fa-envelope text-zinc-300"></i>
               simpletechdesk0@gmail.com
               <i class="fa-regular fa-copy text-[11px] text-zinc-400"></i>
@@ -565,11 +583,11 @@
               <span class="logo-name-caption">Simple Tech Solutions</span>
             </div>
             <div class="space-y-1">
-              <div class="font-mono text-[11px] text-zinc-400 leading-snug">
-                Network &bull; POS/ERP &bull; HRIS &bull; Servers &bull; Governance
+              <div class="text-[11px] font-medium text-zinc-400 leading-snug">
+                Network &bull; Rack Ops &bull; POS/ERP &bull; HRIS &bull; Servers
               </div>
             </div>
-            <div class="w-full pt-3 border-t border-[#2A303E] grid grid-cols-3 gap-2 text-center font-mono">
+            <div class="w-full pt-3 border-t border-[#2A303E] grid grid-cols-3 gap-2 text-center">
               <div>
                 <span class="block text-xs font-bold text-white">LAN/WAN</span>
                 <span class="block text-[10px] text-zinc-400">Dual-ISP</span>
@@ -592,44 +610,44 @@
     <section id="overview" class="space-y-8 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">01 &amp; 02 Profile &amp; Direction</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Executive Summary, Vision &amp; Mission</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">01 &amp; 02 Profile &amp; Direction</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Executive Summary, Vision &amp; Mission</h2>
         </div>
-        <span class="font-mono text-xs text-zinc-400">5+ Years Organizational Delivery</span>
+        <span class="text-xs font-medium text-zinc-400">5+ Years Organizational Delivery</span>
       </div>
 
       <!-- Key Metrics Row -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Tenure</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Tenure</span>
             <i class="fa-solid fa-shield-halved text-xs text-amber-400"></i>
           </div>
-          <div class="font-mono text-2xl sm:text-3xl font-semibold text-white">5+ Years</div>
+          <div class="text-2xl sm:text-3xl font-bold text-white">5+ Years</div>
           <p class="text-xs text-zinc-300 mt-1">Organizational experience in infrastructure, POS/ERP &amp; HRIS</p>
         </div>
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Delivery</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Delivery</span>
             <i class="fa-solid fa-rocket text-xs text-emerald-400"></i>
           </div>
-          <div class="font-mono text-2xl sm:text-3xl font-semibold text-white">Go-Live</div>
+          <div class="text-2xl sm:text-3xl font-bold text-white">Go-Live</div>
           <p class="text-xs text-zinc-300 mt-1">Full greenfield deployments from cabling to handover</p>
         </div>
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Uptime</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Uptime</span>
             <i class="fa-solid fa-diagram-project text-xs text-amber-400"></i>
           </div>
-          <div class="font-mono text-2xl sm:text-3xl font-semibold text-white">Dual-ISP</div>
+          <div class="text-2xl sm:text-3xl font-bold text-white">Dual-ISP</div>
           <p class="text-xs text-zinc-300 mt-1">Load balancing, failover &amp; MikroTik captive portals</p>
         </div>
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Portfolio</span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Portfolio</span>
             <i class="fa-solid fa-building-check text-xs text-emerald-400"></i>
           </div>
-          <div class="font-mono text-2xl sm:text-3xl font-semibold text-white">Businesses</div>
+          <div class="text-2xl sm:text-3xl font-bold text-white">Businesses</div>
           <p class="text-xs text-zinc-300 mt-1">Hospitality, hotels &amp; corporate consultancy accounts</p>
         </div>
       </div>
@@ -638,7 +656,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-6 space-y-2.5 border-t-2 border-t-amber-400">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs uppercase tracking-wider text-amber-400 font-semibold">Mission</span>
+            <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Mission</span>
             <i class="fa-solid fa-compass text-xs text-zinc-400"></i>
           </div>
           <p class="text-sm text-zinc-200 leading-relaxed">
@@ -648,7 +666,7 @@
 
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-6 space-y-2.5 border-t-2 border-t-emerald-400">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">Vision</span>
+            <span class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Vision</span>
             <i class="fa-solid fa-eye text-xs text-zinc-400"></i>
           </div>
           <p class="text-sm text-zinc-200 leading-relaxed">
@@ -660,26 +678,26 @@
       <!-- Core Value Proposition -->
       <div class="hash-panel rounded-xl border border-[#282E3D] p-6">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="font-mono text-xs uppercase tracking-wider text-zinc-100 font-semibold">Core Value Proposition</h3>
-          <span class="font-mono text-[11px] text-zinc-400">3 Strategic Pillars</span>
+          <h3 class="text-xs uppercase tracking-wider text-zinc-100 font-semibold">Core Value Proposition</h3>
+          <span class="text-[11px] font-medium text-zinc-400">3 Strategic Pillars</span>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="interactive-card rounded-lg bg-[#171A21] border border-[#282E3D] p-4 space-y-1.5">
-            <div class="font-mono text-[11px] text-amber-400 font-semibold">TURNKEY</div>
+            <div class="text-[11px] text-amber-400 font-semibold uppercase tracking-wider">TURNKEY</div>
             <h4 class="text-sm font-bold text-white">End-to-End Turnkey Execution</h4>
             <p class="text-xs text-zinc-300 leading-relaxed">
               Complete accountability from physical cabling, server room setup, and hardware installation through software configuration, staff training, and Go-Live stabilization.
             </p>
           </div>
           <div class="interactive-card rounded-lg bg-[#171A21] border border-[#282E3D] p-4 space-y-1.5">
-            <div class="font-mono text-[11px] text-emerald-400 font-semibold">RESILIENCE</div>
+            <div class="text-[11px] text-emerald-400 font-semibold uppercase tracking-wider">RESILIENCE</div>
             <h4 class="text-sm font-bold text-white">Zero-Downtime Network Resilience</h4>
             <p class="text-xs text-zinc-300 leading-relaxed">
               Dual-ISP load balancing, automatic failover policies, and MikroTik captive portal security engineered for uninterrupted business continuity.
             </p>
           </div>
           <div class="interactive-card rounded-lg bg-[#171A21] border border-[#282E3D] p-4 space-y-1.5">
-            <div class="font-mono text-[11px] text-zinc-300 font-semibold">VISIBILITY</div>
+            <div class="text-[11px] text-zinc-300 font-semibold uppercase tracking-wider">VISIBILITY</div>
             <h4 class="text-sm font-bold text-white">Unified Operations &amp; Financial Visibility</h4>
             <p class="text-xs text-zinc-300 leading-relaxed">
               Seamless integration between front-of-house POS/biometric terminals and back-office inventory, payroll, and financial reporting systems.
@@ -689,122 +707,238 @@
       </div>
     </section>
 
-    <!-- 3. Core Services & Technical Capabilities -->
+    <!-- 3. Core Services & Technical Capabilities (With Service Image Displays + Rack Management) -->
     <section id="services" class="space-y-6 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">Technical Scope</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Core Services &amp; Technical Capabilities</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Technical Scope</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Core Services &amp; Technical Capabilities</h2>
         </div>
-        <span class="font-mono text-xs text-zinc-400">6 Core Disciplines</span>
+        <span class="text-xs font-medium text-zinc-400">7 Core Disciplines</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-              <span class="px-2 py-0.5 rounded bg-[#202531] text-zinc-100 font-semibold"></span>
-              <i class="fa-solid fa-network-wired text-zinc-300"></i>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="service-image-frame">
+              <img
+                src="img/service-network.jpg"
+                alt="Network Infrastructure and Security Architecture"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                01 &bull; Networking
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] flex items-center justify-center text-zinc-200">
+                <i class="fa-solid fa-network-wired text-xs"></i>
+              </span>
             </div>
-            <h3 class="text-base font-bold text-white">Network Infrastructure &amp; Security Architecture</h3>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              End-to-end LAN/WAN engineering, enterprise router, switch, and firewall administration, MikroTik captive portal security protocols, dual-ISP load balancing, and automated failover policies.
-            </p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="text-base font-bold text-white leading-snug">Network Infrastructure &amp; Security Architecture</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                End-to-end LAN/WAN engineering, enterprise router, switch, and firewall administration, MikroTik captive portal security protocols, dual-ISP load balancing, and automated failover policies.
+              </p>
+            </div>
           </div>
-          <div class="pt-2 border-t border-[#242936] flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-300">
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">LAN/WAN</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">MikroTik</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Dual-ISP Failover</span>
+          <div class="px-5 pb-5 pt-2.5 border-t border-[#242936] flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-300">
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">LAN/WAN</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">MikroTik</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Dual-ISP Failover</span>
           </div>
         </article>
 
-        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-              <span class="px-2 py-0.5 rounded bg-[#202531] text-zinc-100 font-semibold"></span>
-              <i class="fa-solid fa-cash-register text-zinc-300"></i>
+        <!-- Service 2: Rack Management (Newly Added) -->
+        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="service-image-frame">
+              <img
+                src="img/service-rack.jpg"
+                alt="Structured Server Rack Management and Patch Panel Cabling"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                02 &bull; Physical Layer
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] flex items-center justify-center text-zinc-200">
+                <i class="fa-solid fa-layer-group text-xs"></i>
+              </span>
             </div>
-            <h3 class="text-base font-bold text-white">Hospitality &amp; Retail POS/ERP Ecosystems</h3>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Full-lifecycle deployment, configuration, and technical team leadership for Omega POS, Samba ERP, and integrated inventory management platforms connecting stock control, real-time sales data, and financial reporting.
-            </p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="text-base font-bold text-white leading-snug">Structured Rack Management &amp; Cabling</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                42U/24U network cabinet assembly, Cat6/Cat6A &amp; fiber patch panel termination, neat cable dressing and port labeling, PDU/UPS redundant power routing, and thermal airflow optimization.
+              </p>
+            </div>
           </div>
-          <div class="pt-2 border-t border-[#242936] flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-300">
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Omega POS</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Samba ERP</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Stock Control</span>
+          <div class="px-5 pb-5 pt-2.5 border-t border-[#242936] flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-300">
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">42U/24U Racks</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Patch Panels</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Cable Dressing</span>
           </div>
         </article>
 
-        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-              <span class="px-2 py-0.5 rounded bg-[#202531] text-zinc-100 font-semibold"></span>
-              <i class="fa-solid fa-users-gear text-zinc-300"></i>
+        <!-- Service 3 -->
+        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="service-image-frame">
+              <img
+                src="img/service-pos.jpg"
+                alt="Hospitality and Retail POS and ERP Ecosystems"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                03 &bull; Commerce
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] flex items-center justify-center text-zinc-200">
+                <i class="fa-solid fa-cash-register text-xs"></i>
+              </span>
             </div>
-            <h3 class="text-base font-bold text-white">Enterprise HRIS &amp; Biometric Workforce Systems</h3>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Implementation, workflow automation, and Tier 2/3 administration of SeamlessHR, BambooHR, and ZTKBio biometric attendance systems—covering automated payroll, employee onboarding, leave management, and performance appraisals.
-            </p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="text-base font-bold text-white leading-snug">Hospitality &amp; Retail POS/ERP Ecosystems</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Full-lifecycle deployment, configuration, and technical team leadership for Omega POS, Samba ERP, and integrated inventory management platforms connecting stock control, real-time sales data, and financial reporting.
+              </p>
+            </div>
           </div>
-          <div class="pt-2 border-t border-[#242936] flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-300">
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">SeamlessHR</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">BambooHR</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">ZTKBio</span>
+          <div class="px-5 pb-5 pt-2.5 border-t border-[#242936] flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-300">
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Omega POS</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Samba ERP</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Stock Control</span>
           </div>
         </article>
 
-        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-              <span class="px-2 py-0.5 rounded bg-[#202531] text-zinc-100 font-semibold"></span>
-              <i class="fa-solid fa-server text-zinc-300"></i>
+        <!-- Service 4 -->
+        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="service-image-frame">
+              <img
+                src="img/service-hris.jpg"
+                alt="Enterprise HRIS and Biometric Workforce Systems"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                04 &bull; Workforce
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] flex items-center justify-center text-zinc-200">
+                <i class="fa-solid fa-users-gear text-xs"></i>
+              </span>
             </div>
-            <h3 class="text-base font-bold text-white">Systems Administration &amp; Server Operations</h3>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Physical and virtual server deployment and maintenance across Windows and Linux environments (Ubuntu/Kali), cPanel domain administration, secure remote access architecture, and IT asset lifecycle management.
-            </p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="text-base font-bold text-white leading-snug">Enterprise HRIS &amp; Biometric Workforce Systems</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Implementation, workflow automation, and Tier 2/3 administration of SeamlessHR, BambooHR, and ZTKBio biometric attendance systems—covering automated payroll, employee onboarding, leave management, and performance appraisals.
+              </p>
+            </div>
           </div>
-          <div class="pt-2 border-t border-[#242936] flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-300">
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Windows/Linux</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">cPanel</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Remote Access</span>
+          <div class="px-5 pb-5 pt-2.5 border-t border-[#242936] flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-300">
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">SeamlessHR</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">BambooHR</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">ZTKBio</span>
           </div>
         </article>
 
-        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-              <span class="px-2 py-0.5 rounded bg-[#202531] text-zinc-100 font-semibold"></span>
-              <i class="fa-solid fa-clipboard-check text-zinc-300"></i>
+        <!-- Service 5 -->
+        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="service-image-frame">
+              <img
+                src="img/service-servers.jpg"
+                alt="Systems Administration and Server Operations"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                05 &bull; Servers
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] flex items-center justify-center text-zinc-200">
+                <i class="fa-solid fa-server text-xs"></i>
+              </span>
             </div>
-            <h3 class="text-base font-bold text-white">IT Governance &amp; Standard Operating Procedures (SOPs)</h3>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Development and enforcement of corporate IT security policies, comprehensive asset registers, role-based hospitality user permission hierarchies, and operational SOPs.
-            </p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="text-base font-bold text-white leading-snug">Systems Administration &amp; Server Operations</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Physical and virtual server deployment and maintenance across Windows and Linux environments (Ubuntu/Kali), cPanel domain administration, secure remote access architecture, and IT asset lifecycle management.
+              </p>
+            </div>
           </div>
-          <div class="pt-2 border-t border-[#242936] flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-300">
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Security SOPs</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Asset Registers</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">RBAC</span>
+          <div class="px-5 pb-5 pt-2.5 border-t border-[#242936] flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-300">
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Windows/Linux</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">cPanel</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Remote Access</span>
           </div>
         </article>
 
-        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-3 flex flex-col justify-between">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-              <span class="px-2 py-0.5 rounded bg-[#202531] text-zinc-100 font-semibold"></span>
-              <i class="fa-solid fa-cloud text-zinc-300"></i>
+        <!-- Service 6 -->
+        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="service-image-frame">
+              <img
+                src="img/service-governance.jpg"
+                alt="IT Governance and Standard Operating Procedures"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                06 &bull; Governance
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] flex items-center justify-center text-zinc-200">
+                <i class="fa-solid fa-clipboard-check text-xs"></i>
+              </span>
             </div>
-            <h3 class="text-base font-bold text-white">Cloud Engineering &amp; Infrastructure Modernization</h3>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Architectural alignment with AWS Core Services, Docker containerization, Linux administration, Infrastructure as Code (IaC), and network virtualization.
-            </p>
+            <div class="p-5 space-y-2.5">
+              <h3 class="text-base font-bold text-white leading-snug">IT Governance &amp; Standard Operating Procedures (SOPs)</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Development and enforcement of corporate IT security policies, comprehensive asset registers, role-based hospitality user permission hierarchies, and operational SOPs.
+              </p>
+            </div>
           </div>
-          <div class="pt-2 border-t border-[#242936] flex flex-wrap gap-1.5 font-mono text-[10px] text-zinc-300">
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">AWS</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">Docker</span>
-            <span class="px-2 py-0.5 rounded bg-[#11141B]">IaC</span>
+          <div class="px-5 pb-5 pt-2.5 border-t border-[#242936] flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-300">
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Security SOPs</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Asset Registers</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">RBAC</span>
+          </div>
+        </article>
+
+        <!-- Service 7 -->
+        <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="service-image-frame">
+              <img
+                src="img/service-cloud.jpg"
+                alt="Cloud Engineering and Infrastructure Modernization"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#171A21] via-transparent to-black/25"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] text-[10px] font-semibold uppercase tracking-wider text-amber-400">
+                07 &bull; Cloud
+              </span>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-[#0F1115]/85 backdrop-blur-sm border border-[#2D3344] flex items-center justify-center text-zinc-200">
+                <i class="fa-solid fa-cloud text-xs"></i>
+              </span>
+            </div>
+            <div class="p-5 space-y-2.5">
+              <h3 class="text-base font-bold text-white leading-snug">Cloud Engineering &amp; Infrastructure Modernization</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Architectural alignment with AWS Core Services, Docker containerization, Linux administration, Infrastructure as Code (IaC), and network virtualization.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2.5 border-t border-[#242936] flex flex-wrap gap-1.5 text-[11px] font-medium text-zinc-300">
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">AWS</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">Docker</span>
+            <span class="px-2 py-0.5 rounded bg-[#11141B] border border-[#242936]">IaC</span>
           </div>
         </article>
       </div>
@@ -813,14 +947,14 @@
     <!-- 4. Industry Verticals Served -->
     <section id="verticals" class="space-y-6 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3">
-        <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">Operating Sectors</span>
-        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Industry Verticals Served</h2>
+        <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Operating Sectors</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Industry Verticals Served</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-6 space-y-2.5 border-l-4 border-l-amber-400">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Sector 01</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Sector 01</span>
             <i class="fa-solid fa-utensils text-xs text-amber-400"></i>
           </div>
           <h3 class="text-base font-bold text-white">Hospitality &amp; Fine Dining</h3>
@@ -831,7 +965,7 @@
 
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-6 space-y-2.5 border-l-4 border-l-emerald-400">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Sector 02</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Sector 02</span>
             <i class="fa-solid fa-hotel text-xs text-emerald-400"></i>
           </div>
           <h3 class="text-base font-bold text-white">Hotels &amp; Resorts</h3>
@@ -842,12 +976,12 @@
 
         <div class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-6 space-y-2.5 border-l-4 border-l-zinc-300">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Sector 03</span>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Sector 03</span>
             <i class="fa-solid fa-building text-xs text-zinc-300"></i>
           </div>
           <h3 class="text-base font-bold text-white">Corporate &amp; Technology Enterprises</h3>
           <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            Hybrid physical/virtual server deployments, perimeter firewall hardening, secure remote workforce connectivity, and Tier 2/3 systems diagnostics.
+            Hybrid physical/virtual server deployments, structured rack architecture, perimeter firewall hardening, secure remote workforce connectivity, and Tier 2/3 systems diagnostics.
           </p>
         </div>
       </div>
@@ -857,15 +991,15 @@
     <section id="methodology" class="space-y-6 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">Project Execution</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Engagement &amp; Delivery Methodology</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Project Execution</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Engagement &amp; Delivery Methodology</h2>
         </div>
-        <span class="font-mono text-xs text-zinc-400">Click any phase to inspect deliverables</span>
+        <span class="text-xs font-medium text-zinc-400">Click any phase to inspect deliverables</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <button type="button" onclick="selectPhase(1)" data-phase-card="1" class="phase-card interactive-card text-left rounded-xl bg-[#171A21] border-2 border-zinc-100 p-4 space-y-2 cursor-pointer">
-          <div class="font-mono text-xs font-semibold text-amber-400">PHASE 01</div>
+          <div class="text-xs font-bold text-amber-400">PHASE 01</div>
           <h3 class="text-sm font-bold text-white">Infrastructure Audit &amp; Architecture Design</h3>
           <p class="text-xs text-zinc-300 leading-relaxed">
             Site survey, network topology mapping, bandwidth/ISP redundancy planning, and hardware/software specification.
@@ -873,15 +1007,15 @@
         </button>
 
         <button type="button" onclick="selectPhase(2)" data-phase-card="2" class="phase-card interactive-card text-left rounded-xl bg-[#171A21] border border-[#282E3D] p-4 space-y-2 cursor-pointer">
-          <div class="font-mono text-xs font-semibold text-amber-400">PHASE 02</div>
+          <div class="text-xs font-bold text-amber-400">PHASE 02</div>
           <h3 class="text-sm font-bold text-white">Turnkey Installation &amp; Configuration</h3>
           <p class="text-xs text-zinc-300 leading-relaxed">
-            Structured deployment of servers, routers, firewalls, POS terminals, biometric devices, and cloud/HRIS environments.
+            Structured rack and server deployment, routers, firewalls, POS terminals, biometric devices, and cloud/HRIS environments.
           </p>
         </button>
 
         <button type="button" onclick="selectPhase(3)" data-phase-card="3" class="phase-card interactive-card text-left rounded-xl bg-[#171A21] border border-[#282E3D] p-4 space-y-2 cursor-pointer">
-          <div class="font-mono text-xs font-semibold text-amber-400">PHASE 03</div>
+          <div class="text-xs font-bold text-amber-400">PHASE 03</div>
           <h3 class="text-sm font-bold text-white">Security Hardening &amp; SOP Documentation</h3>
           <p class="text-xs text-zinc-300 leading-relaxed">
             Implementation of firewall policies, role-based access controls, captive portals, asset registers, and standard operating procedures.
@@ -889,7 +1023,7 @@
         </button>
 
         <button type="button" onclick="selectPhase(4)" data-phase-card="4" class="phase-card interactive-card text-left rounded-xl bg-[#171A21] border border-[#282E3D] p-4 space-y-2 cursor-pointer">
-          <div class="font-mono text-xs font-semibold text-emerald-400">PHASE 04</div>
+          <div class="text-xs font-bold text-emerald-400">PHASE 04</div>
           <h3 class="text-sm font-bold text-white">Staff Enablement &amp; Go-Live Transition</h3>
           <p class="text-xs text-zinc-300 leading-relaxed">
             Hands-on training for operational and administrative teams followed by monitored Go-Live cutover.
@@ -897,7 +1031,7 @@
         </button>
 
         <button type="button" onclick="selectPhase(5)" data-phase-card="5" class="phase-card interactive-card text-left rounded-xl bg-[#171A21] border border-[#282E3D] p-4 space-y-2 cursor-pointer">
-          <div class="font-mono text-xs font-semibold text-emerald-400">PHASE 05</div>
+          <div class="text-xs font-bold text-emerald-400">PHASE 05</div>
           <h3 class="text-sm font-bold text-white">Ongoing Tier 2/3 Managed Support</h3>
           <p class="text-xs text-zinc-300 leading-relaxed">
             Proactive system monitoring, preventive maintenance, software updates, and rapid incident resolution.
@@ -908,10 +1042,10 @@
       <!-- Interactive Phase Deliverable Spotlight -->
       <div id="phase-spotlight" class="hash-panel rounded-xl border border-[#2B3142] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
-          <div id="phase-spotlight-tag" class="font-mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">PHASE 01 DELIVERABLE // INFRASTRUCTURE AUDIT &amp; ARCHITECTURE DESIGN</div>
+          <div id="phase-spotlight-tag" class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">PHASE 01 DELIVERABLE // INFRASTRUCTURE AUDIT &amp; ARCHITECTURE DESIGN</div>
           <p id="phase-spotlight-text" class="text-xs sm:text-sm text-zinc-200 leading-relaxed">Site survey, network topology mapping, bandwidth/ISP redundancy planning, and hardware/software specification.</p>
         </div>
-        <span id="phase-spotlight-step" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-[#171A21] border border-[#2F3648] text-zinc-100 shrink-0">Step 1 of 5</span>
+        <span id="phase-spotlight-step" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#171A21] border border-[#2F3648] text-zinc-100 shrink-0">Step 1 of 5</span>
       </div>
     </section>
 
@@ -919,8 +1053,8 @@
     <section id="deployments" class="space-y-8 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">Client Deployment Log</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Proven Track Record</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Client Deployment Log</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Proven Track Record</h2>
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center gap-3 no-print">
@@ -931,21 +1065,21 @@
               type="text"
               oninput="searchDeployments(this.value)"
               placeholder="Search client or stack..."
-              class="pl-8 pr-3 py-1.5 rounded-lg bg-[#171A21] border border-[#2D3344] font-mono text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-200 w-full sm:w-52"
+              class="pl-8 pr-3 py-1.5 rounded-lg bg-[#171A21] border border-[#2D3344] text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-200 w-full sm:w-52"
             />
           </div>
 
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter deployments">
-            <button onclick="filterDeployments('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 text-zinc-950 font-semibold transition-colors cursor-pointer">
+            <button onclick="filterDeployments('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs bg-zinc-100 text-zinc-950 font-semibold transition-colors cursor-pointer">
               All (10)
             </button>
-            <button onclick="filterDeployments('hospitality')" data-filter="hospitality" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer">
+            <button onclick="filterDeployments('hospitality')" data-filter="hospitality" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer">
               Hospitality &amp; Dining (5)
             </button>
-            <button onclick="filterDeployments('hotel')" data-filter="hotel" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer">
+            <button onclick="filterDeployments('hotel')" data-filter="hotel" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer">
               Hotel Infrastructure (2)
             </button>
-            <button onclick="filterDeployments('consultancy')" data-filter="consultancy" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer">
+            <button onclick="filterDeployments('consultancy')" data-filter="consultancy" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer">
               Technology Consultancy (3)
             </button>
           </div>
@@ -954,7 +1088,7 @@
 
       <div id="no-deployment-match" class="hidden rounded-xl bg-[#171A21] border border-[#282E3D] p-6 text-center space-y-2">
         <p class="text-sm font-semibold text-white">No matching client deployments found</p>
-        <button type="button" onclick="resetDeploymentFilters()" class="px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-semibold font-mono text-xs cursor-pointer">
+        <button type="button" onclick="resetDeploymentFilters()" class="px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-semibold text-xs cursor-pointer">
           Reset Search &amp; Filters
         </button>
       </div>
@@ -962,7 +1096,7 @@
       <div class="space-y-10">
         <!-- Hospitality and Dining -->
         <div class="sector-group space-y-4" data-sector="hospitality">
-          <h3 class="font-serif text-xl font-semibold text-white border-l-2 border-amber-400 pl-3">
+          <h3 class="text-xl font-bold text-white border-l-2 border-amber-400 pl-3">
             Hospitality and Dining
           </h3>
 
@@ -970,12 +1104,12 @@
             <div onclick="openDeploymentModal('Sora Lagos')" class="deployment-card interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-2.5 cursor-pointer" data-search="sora lagos hospitality dining lan wan server firewall omega pos inventory cpanel">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-base font-bold text-white">Sora Lagos</h4>
-                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Installation to Go-Live</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Installation to Go-Live</span>
               </div>
               <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 End-to-end infrastructural startup deployment from installation to Go-Live; ongoing enterprise LAN/WAN network maintenance, hardware server and firewall administration, Omega POS and inventory management integration, cPanel domain administration, asset registers, and technical documentation.
               </p>
-              <div class="pt-1 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+              <div class="pt-1 flex items-center justify-between text-[11px] font-medium text-zinc-400">
                 <span>LAN/WAN &bull; Omega POS &bull; cPanel</span>
                 <span class="underline text-zinc-200">View Scope &rarr;</span>
               </div>
@@ -984,12 +1118,12 @@
             <div onclick="openDeploymentModal('Arami Lagos')" class="deployment-card interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-2.5 cursor-pointer" data-search="arami lagos hospitality dining ztkbio biometric hr analytics omega pos inventory training">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-base font-bold text-white">Arami Lagos</h4>
-                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Installation to Go-Live</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Installation to Go-Live</span>
               </div>
               <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 Complete infrastructural startup deployment from installation to Go-Live; ZTKBio biometric and HR analytics deployment, Omega POS and inventory management integration connecting stock control and financial reporting, and comprehensive staff technical training.
               </p>
-              <div class="pt-1 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+              <div class="pt-1 flex items-center justify-between text-[11px] font-medium text-zinc-400">
                 <span>ZTKBio &bull; Omega POS &bull; Training</span>
                 <span class="underline text-zinc-200">View Scope &rarr;</span>
               </div>
@@ -1023,7 +1157,7 @@
 
         <!-- Hotel Infrastructure -->
         <div class="sector-group space-y-4" data-sector="hotel">
-          <h3 class="font-serif text-xl font-semibold text-white border-l-2 border-emerald-400 pl-3">
+          <h3 class="text-xl font-bold text-white border-l-2 border-emerald-400 pl-3">
             Hotel Infrastructure
           </h3>
 
@@ -1031,12 +1165,12 @@
             <div onclick="openDeploymentModal('Wellborn Hotels Lagos')" class="deployment-card interactive-card md:col-span-2 rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-2.5 cursor-pointer" data-search="wellborn hotels lagos hotel infrastructure seamlesshr payroll dual isp load balancing failover mikrotik captive portal cpanel sop">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-base font-bold text-white">Wellborn Hotels Lagos</h4>
-                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Installation to Go-Live</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Installation to Go-Live</span>
               </div>
               <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 Full infrastructural startup deployment from installation to Go-Live; enterprise-wide SeamlessHR implementation (automated payroll, appraisals, attendance, onboarding), dual-ISP load balancing and failover architecture, MikroTik captive portal security protocols, cPanel domain administration, and corporate IT security/asset SOP development.
               </p>
-              <div class="pt-1 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+              <div class="pt-1 flex items-center justify-between text-[11px] font-medium text-zinc-400">
                 <span>SeamlessHR &bull; Dual-ISP &bull; MikroTik Captive Portal</span>
                 <span class="underline text-zinc-200">View Scope &rarr;</span>
               </div>
@@ -1049,7 +1183,7 @@
                   Hotel IT infrastructure and systems deployment.
                 </p>
               </div>
-              <div class="pt-1 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+              <div class="pt-1 flex items-center justify-between text-[11px] font-medium text-zinc-400">
                 <span>Hotel Systems</span>
                 <span class="underline text-zinc-200">View Scope &rarr;</span>
               </div>
@@ -1059,7 +1193,7 @@
 
         <!-- Technology Consultancy -->
         <div class="sector-group space-y-4" data-sector="consultancy">
-          <h3 class="font-serif text-xl font-semibold text-white border-l-2 border-zinc-300 pl-3">
+          <h3 class="text-xl font-bold text-white border-l-2 border-zinc-300 pl-3">
             Technology Consultancy
           </h3>
 
@@ -1067,12 +1201,12 @@
             <div onclick="openDeploymentModal('EnL Consortium Lagos')" class="deployment-card interactive-card md:col-span-2 rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-2.5 cursor-pointer" data-search="enl consortium lagos technology consultancy lan wan routers switches firewalls wireless remote access windows server diagnostics">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="text-base font-bold text-white">EnL Consortium Lagos</h4>
-                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Enterprise Systems</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-[#212633] text-zinc-200 border border-[#31384A]">Enterprise Systems</span>
               </div>
               <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
                 Enterprise LAN/WAN infrastructure maintenance (routers, switches, firewalls, wireless access points), secure remote access configuration, physical and virtual Windows server deployment/management, and Tier 2/3 hardware/software diagnostics.
               </p>
-              <div class="pt-1 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+              <div class="pt-1 flex items-center justify-between text-[11px] font-medium text-zinc-400">
                 <span>Enterprise LAN/WAN &bull; Windows Servers &bull; Tier 2/3</span>
                 <span class="underline text-zinc-200">View Scope &rarr;</span>
               </div>
@@ -1099,14 +1233,14 @@
       </div>
     </section>
 
-    <!-- 7. Start Up Setup Div Section (Smaller Circular Frameless Logos with Name at Bottom) -->
+    <!-- 7. Start Up Setup Div Section -->
     <div id="startup-setup" class="hash-panel rounded-2xl border border-[#282E3D] p-6 sm:p-8 space-y-6 scroll-mt-24 reveal-item">
       <div class="border-b border-[#2A303E] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">07 Worked-With Organizations</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Clients</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">07 Worked-With Organizations</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Clients</h2>
         </div>
-        <span class="font-mono text-xs text-zinc-400">Click any client card for deployment scope</span>
+        <span class="text-xs font-medium text-zinc-400">Click any client card for deployment scope</span>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
@@ -1121,7 +1255,7 @@
             />
             <span class="logo-name-caption">Sora Lagos</span>
           </div>
-          <span class="font-mono text-[10px] text-zinc-400 uppercase">Hospitality &amp; Dining</span>
+          <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
         <div onclick="openDeploymentModal('Arami Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
@@ -1135,7 +1269,7 @@
             />
             <span class="logo-name-caption">Arami Lagos</span>
           </div>
-          <span class="font-mono text-[10px] text-zinc-400 uppercase">Hospitality &amp; Dining</span>
+          <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
         <div onclick="openDeploymentModal('Brisk Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
@@ -1149,7 +1283,7 @@
             />
             <span class="logo-name-caption">Brisk Lagos</span>
           </div>
-          <span class="font-mono text-[10px] text-zinc-400 uppercase">Hospitality &amp; Dining</span>
+          <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
         <div onclick="openDeploymentModal('Wbar')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
@@ -1163,7 +1297,7 @@
             />
             <span class="logo-name-caption">Wbar</span>
           </div>
-          <span class="font-mono text-[10px] text-zinc-400 uppercase">Hospitality &amp; Dining</span>
+          <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
         <div onclick="openDeploymentModal('Wellborn Hotels Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
@@ -1177,7 +1311,7 @@
             />
             <span class="logo-name-caption">Wellborn Hotels Lagos</span>
           </div>
-          <span class="font-mono text-[10px] text-zinc-400 uppercase">Hotel Infrastructure</span>
+          <span class="text-[10px] font-medium text-zinc-400 uppercase">Hotel Infrastructure</span>
         </div>
 
         <div onclick="openDeploymentModal('Blue Apple Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
@@ -1191,7 +1325,7 @@
             />
             <span class="logo-name-caption">Blue Apple Lagos</span>
           </div>
-          <span class="font-mono text-[10px] text-zinc-400 uppercase">Hotel Infrastructure</span>
+          <span class="text-[10px] font-medium text-zinc-400 uppercase">Hotel Infrastructure</span>
         </div>
       </div>
     </div>
@@ -1201,8 +1335,8 @@
       <div class="crosshatch-card rounded-2xl border border-[#282E3D] p-6 sm:p-8 space-y-6">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2">
-            <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">08 Corporate Contact</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Simple Tech Solutions</h2>
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">08 Corporate Contact</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Simple Tech Solutions</h2>
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-zinc-300">
               <span>
                 <i class="fa-solid fa-location-dot text-amber-400 mr-1.5"></i>
@@ -1220,11 +1354,11 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <button onclick="copyText('+234907 369 8153', 'WhatsApp number copied to clipboard')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#14171F] hover:bg-[#1C202B] text-zinc-100 border border-[#2D3344] text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer no-print">
+            <button onclick="copyText('+234907 369 8153', 'WhatsApp number copied to clipboard')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#14171F] hover:bg-[#1C202B] text-zinc-100 border border-[#2D3344] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer no-print">
               <i class="fa-regular fa-copy"></i>
               Copy WhatsApp
             </button>
-            <button onclick="copyText('simpletechdesk0@gmail.com', 'Email copied to clipboard')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#14171F] hover:bg-[#1C202B] text-zinc-100 border border-[#2D3344] text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer no-print">
+            <button onclick="copyText('simpletechdesk0@gmail.com', 'Email copied to clipboard')" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-[#14171F] hover:bg-[#1C202B] text-zinc-100 border border-[#2D3344] text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer no-print">
               <i class="fa-regular fa-copy"></i>
               Copy Email
             </button>
@@ -1234,13 +1368,14 @@
         <!-- Quick Project Scope Builder -->
         <div class="pt-5 border-t border-[#262B38] grid grid-cols-1 md:grid-cols-12 gap-4 items-end no-print">
           <div class="md:col-span-6 space-y-1">
-            <label for="inquiry-org" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">Organization Name</label>
+            <label for="inquiry-org" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Organization Name</label>
             <input id="inquiry-org" type="text" placeholder="e.g. Victoria Island Hospitality Group" class="w-full px-3 py-2 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-200" />
           </div>
           <div class="md:col-span-6 space-y-1">
-            <label for="inquiry-service" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">Primary Requirement</label>
+            <label for="inquiry-service" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Primary Requirement</label>
             <select id="inquiry-service" class="w-full px-3 py-2 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 focus:outline-none focus:border-zinc-200">
               <option value="Full Greenfield Startup Deployment (Installation to Go-Live)">Full Greenfield Startup Deployment</option>
+              <option value="Structured Rack Management & Patch Panel Cabling">Structured Rack Management &amp; Cabling</option>
               <option value="Dual-ISP Load Balancing & MikroTik Security">Dual-ISP &amp; MikroTik Security</option>
               <option value="Omega POS / Samba ERP & Inventory Integration">Omega POS / Samba ERP Integration</option>
               <option value="SeamlessHR / BambooHR / ZTKBio Deployment">HRIS &amp; Biometric Systems</option>
@@ -1251,15 +1386,15 @@
       </div>
     </section>
 
-    <!-- 9. Client Reviews, Ratings & Comments Section (Base of Page) -->
+    <!-- 9. Client Reviews, Ratings & Comments Section (Linked to simpletechdesk0@gmail.com Google Review Page + Author-Only Edit) -->
     <section id="reviews" class="space-y-6 scroll-mt-24 reveal-item">
-      <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <span class="font-mono text-xs uppercase tracking-wider text-zinc-400">09 Client Feedback &amp; Verification</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Ratings, Reviews &amp; Comments</h2>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">09 Client Feedback &amp; Verification</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Ratings, Reviews &amp; Comments</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-2 no-print">
-          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#171A21] border border-[#2A2F3E] font-mono text-xs">
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#171A21] border border-[#2A2F3E] text-xs font-medium">
             <span class="text-amber-400 flex items-center gap-1">
               <i class="fa-solid fa-star"></i>
               <strong id="avg-rating-score" class="text-white">5.0</strong>
@@ -1268,6 +1403,20 @@
             <span class="text-zinc-400">&bull;</span>
             <span id="total-reviews-count" class="text-zinc-300">4 Reviews</span>
           </div>
+
+          <a
+            id="google-review-header-link"
+            href="https://www.google.com/search?q=Simple+Tech+Solutions+Lagos+simpletechdesk0%40gmail.com+reviews#lrd=0x0:0x0,3"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="trackGoogleReviewClick()"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#171A21] hover:bg-[#1F2430] border border-[#343C4E] text-xs font-semibold text-zinc-100 transition-colors"
+            title="Open Simple Tech Solutions (simpletechdesk0@gmail.com) Google Review Page"
+          >
+            <i class="fa-brands fa-google text-amber-400"></i>
+            <span>Google Review Page</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-zinc-400"></i>
+          </a>
         </div>
       </div>
 
@@ -1275,15 +1424,21 @@
         <!-- Submit a Rating & Comment Form -->
         <div class="lg:col-span-5 hash-panel rounded-2xl border border-[#282E3D] p-6 space-y-4 no-print">
           <div class="space-y-1">
-            <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Leave Feedback</span>
-            <h3 class="font-serif text-xl font-semibold text-white">Rate &amp; Review Our Delivery</h3>
-            <p class="text-xs text-zinc-400">Share your experience working with Simple Tech Solutions.</p>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Leave Feedback</span>
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-medium text-zinc-400">
+                <i class="fa-brands fa-google text-zinc-300"></i>
+                simpletechdesk0@gmail.com
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-white">Rate &amp; Review Our Delivery</h3>
+            <p class="text-xs text-zinc-400">Post directly below or sync your review to our official Google Business profile.</p>
           </div>
 
           <form id="review-form" onsubmit="submitReview(event)" class="space-y-3.5">
             <!-- Star Rating Selector -->
             <div class="space-y-1">
-              <label class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">Select Rating</label>
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Select Rating</label>
               <div id="star-picker" class="flex items-center gap-1.5" role="radiogroup" aria-label="Star Rating">
                 <button type="button" onclick="setRating(1)" data-star="1" class="star-btn w-9 h-9 rounded-lg bg-[#14171F] border border-[#2D3344] text-amber-400 hover:border-amber-400 flex items-center justify-center transition-colors cursor-pointer" aria-label="1 Star">
                   <i class="fa-solid fa-star text-sm"></i>
@@ -1300,36 +1455,55 @@
                 <button type="button" onclick="setRating(5)" data-star="5" class="star-btn w-9 h-9 rounded-lg bg-[#14171F] border border-[#2D3344] text-amber-400 hover:border-amber-400 flex items-center justify-center transition-colors cursor-pointer" aria-label="5 Stars">
                   <i class="fa-solid fa-star text-sm"></i>
                 </button>
-                <span id="rating-label" class="ml-2 font-mono text-xs text-zinc-300">5.0 — Exceptional</span>
+                <span id="rating-label" class="ml-2 text-xs font-medium text-zinc-300">5.0 — Exceptional</span>
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="space-y-1">
-                <label for="reviewer-name" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">Your Name *</label>
+                <label for="reviewer-name" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Your Name *</label>
                 <input id="reviewer-name" type="text" required placeholder="e.g. Tunde Adeyemi" class="w-full px-3 py-2 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-200" />
               </div>
               <div class="space-y-1">
-                <label for="reviewer-org" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">Organization / Role</label>
+                <label for="reviewer-org" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Organization / Role</label>
                 <input id="reviewer-org" type="text" placeholder="e.g. General Manager" class="w-full px-3 py-2 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-200" />
               </div>
             </div>
 
             <div class="space-y-1">
-              <label for="reviewer-comment" class="block font-mono text-[11px] uppercase tracking-wider text-zinc-400">Review &amp; Comment *</label>
-              <textarea id="reviewer-comment" rows="3" required placeholder="Share details about network uptime, POS/ERP deployment, HRIS setup, or support responsiveness..." class="w-full px-3 py-2 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-200 resize-none"></textarea>
+              <label for="reviewer-comment" class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Review &amp; Comment *</label>
+              <textarea id="reviewer-comment" rows="3" required placeholder="Share details about network uptime, rack management, POS/ERP deployment, HRIS setup, or support..." class="w-full px-3 py-2 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-zinc-200 resize-none"></textarea>
             </div>
 
-            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer">
-              <i class="fa-solid fa-comment-dots"></i>
-              Post Review &amp; Rating
-            </button>
+            <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none pt-0.5">
+              <input id="sync-google-review" type="checkbox" class="rounded border-[#2D3344] bg-[#11141B] text-amber-400 focus:ring-0" />
+              <span>Also copy comment &amp; open Google Review page (<span class="text-zinc-400">simpletechdesk0@gmail.com</span>)</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                <i class="fa-solid fa-comment-dots"></i>
+                Post Review
+              </button>
+
+              <a
+                id="google-review-form-link"
+                href="https://www.google.com/search?q=Simple+Tech+Solutions+Lagos+simpletechdesk0%40gmail.com+reviews#lrd=0x0:0x0,3"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="openGoogleReviewWithDraft(event)"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#14171F] hover:bg-[#1E232F] text-zinc-100 border border-[#31384B] font-semibold text-xs uppercase tracking-wider transition-colors"
+              >
+                <i class="fa-brands fa-google text-amber-400"></i>
+                Review on Google
+              </a>
+            </div>
           </form>
         </div>
 
         <!-- Published Reviews & Comments Feed -->
         <div id="reviews-list" class="lg:col-span-7 space-y-4">
-          <!-- Rendered dynamically via JS with pre-populated client reviews + localStorage persistence -->
+          <!-- Rendered dynamically via JS with pre-populated client reviews + author-only edit permission -->
         </div>
       </div>
     </section>
@@ -1337,9 +1511,18 @@
   </main>
 
   <footer class="border-t border-[#242936] bg-[#14171F] py-6 mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-medium text-zinc-300">
       <span>Simple Tech Solutions &bull; Lagos, Nigeria</span>
       <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="https://www.google.com/search?q=Simple+Tech+Solutions+Lagos+simpletechdesk0%40gmail.com+reviews#lrd=0x0:0x0,3"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1B202C] hover:bg-[#232938] text-zinc-100 border border-[#31384A] font-semibold transition-colors"
+        >
+          <i class="fa-brands fa-google text-amber-400"></i>
+          <span>Google Reviews</span>
+        </a>
         <a
           href="https://wa.me/2349073698153?text=Hello%20Simple%20Tech%20Solutions%2C%20I%20would%20like%20to%20inquire%20about%20IT%20infrastructure%20and%20systems%20services."
           target="_blank"
@@ -1361,6 +1544,41 @@
   </footer>
 
   <script>
+    // Official Google Business Review Configuration (simpletechdesk0@gmail.com)
+    // Replace GOOGLE_PLACE_ID with your exact Google Business Profile Place ID (ChIJ...) for direct 1-click star popup
+    const GOOGLE_REVIEW_CONFIG = {
+      accountEmail: 'simpletechdesk0@gmail.com',
+      placeId: '',
+      fallbackSearchUrl: 'https://www.google.com/search?q=Simple+Tech+Solutions+Lagos+simpletechdesk0%40gmail.com+reviews#lrd=0x0:0x0,3'
+    };
+
+    function getGoogleReviewUrl() {
+      if (GOOGLE_REVIEW_CONFIG.placeId && GOOGLE_REVIEW_CONFIG.placeId.trim()) {
+        return `https://search.google.com/local/writereview?placeid=${encodeURIComponent(GOOGLE_REVIEW_CONFIG.placeId.trim())}`;
+      }
+      return GOOGLE_REVIEW_CONFIG.fallbackSearchUrl;
+    }
+
+    function trackGoogleReviewClick() {
+      showToast(`Opening Google Review page for ${GOOGLE_REVIEW_CONFIG.accountEmail}`);
+    }
+
+    function openGoogleReviewWithDraft(event) {
+      const commentInput = document.getElementById('reviewer-comment');
+      const draft = (commentInput && commentInput.value || '').trim();
+      const targetUrl = getGoogleReviewUrl();
+
+      if (draft) {
+        copyText(draft, 'Comment copied! Paste it into the Google Review window.');
+      } else {
+        showToast(`Opening Google Review page (${GOOGLE_REVIEW_CONFIG.accountEmail})`);
+      }
+
+      if (event && event.currentTarget) {
+        event.currentTarget.href = targetUrl;
+      }
+    }
+
     // 6-Second Total Intro Sequence with Slow Disappearing Transition (4.35s active + 1.65s slow dissolve = 6.0s)
     let introDismissed = false;
     let introTimer = null;
@@ -1389,11 +1607,10 @@
       imgEl.dataset.fallbackApplied = 'true';
       const badge = document.createElement('div');
       badge.className = 'logo-size-intro rounded-full bg-gradient-to-br from-[#1D2230] to-[#12151E] border border-amber-400/40 flex flex-col items-center justify-center text-center';
-      badge.innerHTML = '<span class="font-serif text-4xl font-semibold text-white tracking-tight">STS</span><span class="font-mono text-[10px] uppercase tracking-widest text-amber-400 mt-1">Simple Tech</span>';
+      badge.innerHTML = '<span class="text-4xl font-bold text-white tracking-tight">STS</span><span class="text-[10px] font-semibold uppercase tracking-widest text-amber-400 mt-1">Simple Tech</span>';
       imgEl.replaceWith(badge);
     }
 
-    // Update status text midway and begin slow disappearing dissolve at 4.35s so it completes smoothly at 6.0s
     statusStepTimer = setTimeout(() => {
       const statusEl = document.getElementById('intro-status-text');
       if (statusEl && !introDismissed) {
@@ -1411,7 +1628,7 @@
       },
       2: {
         tag: 'PHASE 02 DELIVERABLE // TURNKEY INSTALLATION & CONFIGURATION',
-        text: 'Output: Structured rack and server deployment, firewall & MikroTik provisioning, Omega POS / Samba ERP terminal setup, and HRIS / ZTKBio biometric enrollment.',
+        text: 'Output: Structured 42U/24U rack & patch panel termination, server deployment, firewall & MikroTik provisioning, Omega POS / Samba ERP terminal setup, and HRIS / ZTKBio biometric enrollment.',
         step: 'Step 2 of 5'
       },
       3: {
@@ -1435,8 +1652,8 @@
       'Sora Lagos': {
         sector: 'Hospitality and Dining',
         badge: 'Startup Deployment — Installation to Go-Live',
-        body: 'End-to-end infrastructural startup deployment from installation to Go-Live; ongoing enterprise LAN/WAN network maintenance, hardware server and firewall administration, Omega POS and inventory management integration, cPanel domain administration, asset registers, and technical documentation.',
-        tags: ['LAN/WAN Maintenance', 'Server & Firewall Admin', 'Omega POS', 'Inventory Integration', 'cPanel', 'Asset Registers']
+        body: 'End-to-end infrastructural startup deployment from installation to Go-Live; ongoing enterprise LAN/WAN network maintenance, structured rack dressing, hardware server and firewall administration, Omega POS and inventory management integration, cPanel domain administration, asset registers, and technical documentation.',
+        tags: ['LAN/WAN Maintenance', 'Rack Management', 'Server & Firewall Admin', 'Omega POS', 'Inventory Integration', 'cPanel']
       },
       'Arami Lagos': {
         sector: 'Hospitality and Dining',
@@ -1465,8 +1682,8 @@
       'Wellborn Hotels Lagos': {
         sector: 'Hotel Infrastructure',
         badge: 'Full Hotel Deployment — Installation to Go-Live',
-        body: 'Full infrastructural startup deployment from installation to Go-Live; enterprise-wide SeamlessHR implementation (automated payroll, appraisals, attendance, onboarding), dual-ISP load balancing and failover architecture, MikroTik captive portal security protocols, cPanel domain administration, and corporate IT security/asset SOP development.',
-        tags: ['SeamlessHR', 'Dual-ISP Failover', 'MikroTik Captive Portal', 'cPanel', 'Corporate IT SOPs']
+        body: 'Full infrastructural startup deployment from installation to Go-Live; enterprise-wide SeamlessHR implementation (automated payroll, appraisals, attendance, onboarding), structured rack management, dual-ISP load balancing and failover architecture, MikroTik captive portal security protocols, cPanel domain administration, and corporate IT security/asset SOP development.',
+        tags: ['SeamlessHR', 'Rack Management', 'Dual-ISP Failover', 'MikroTik Captive Portal', 'cPanel', 'Corporate IT SOPs']
       },
       'Blue Apple Lagos': {
         sector: 'Hotel Infrastructure',
@@ -1477,8 +1694,8 @@
       'EnL Consortium Lagos': {
         sector: 'Technology Consultancy',
         badge: 'Enterprise Infrastructure & Servers',
-        body: 'Enterprise LAN/WAN infrastructure maintenance (routers, switches, firewalls, wireless access points), secure remote access configuration, physical and virtual Windows server deployment/management, and Tier 2/3 hardware/software diagnostics.',
-        tags: ['Enterprise LAN/WAN', 'Firewalls & Switches', 'Secure Remote Access', 'Windows Servers', 'Tier 2/3 Diagnostics']
+        body: 'Enterprise LAN/WAN infrastructure maintenance (routers, switches, firewalls, wireless access points), structured rack and patch panel organization, secure remote access configuration, physical and virtual Windows server deployment/management, and Tier 2/3 hardware/software diagnostics.',
+        tags: ['Enterprise LAN/WAN', 'Rack Management', 'Firewalls & Switches', 'Windows Servers', 'Tier 2/3 Diagnostics']
       },
       'Tag Logic Technology': {
         sector: 'Technology Consultancy',
@@ -1523,7 +1740,7 @@
       tagsWrap.innerHTML = '';
       data.tags.forEach((tag) => {
         const span = document.createElement('span');
-        span.className = 'px-2.5 py-1 rounded bg-[#14171F] border border-[#2C3242] font-mono text-[11px] text-zinc-200';
+        span.className = 'px-2.5 py-1 rounded bg-[#14171F] border border-[#2C3242] text-[11px] font-medium text-zinc-200';
         span.textContent = tag;
         tagsWrap.appendChild(span);
       });
@@ -1561,7 +1778,6 @@
       icon.className = 'fa-solid fa-bars text-xs';
     }
 
-    // Render a circular frameless fallback with name at bottom if an image fails to load
     function handleLogoFallback(imgEl) {
       if (imgEl.dataset.fallbackApplied) return;
       imgEl.dataset.fallbackApplied = 'true';
@@ -1577,7 +1793,7 @@
       wrapper.className = 'logo-badge-group';
 
       const circle = document.createElement('div');
-      circle.className = `${sizeClass} rounded-full flex items-center justify-center text-center font-mono text-[9px] font-semibold uppercase tracking-tight text-zinc-300 leading-tight bg-transparent`;
+      circle.className = `${sizeClass} rounded-full flex items-center justify-center text-center text-[9px] font-semibold uppercase tracking-tight text-zinc-300 leading-tight bg-transparent`;
       circle.textContent = labelText;
 
       const caption = document.createElement('span');
@@ -1597,7 +1813,6 @@
     let activeSector = 'all';
     let activeQuery = '';
 
-    // Filter deployment groups by sector
     function filterDeployments(sector) {
       activeSector = sector;
       const buttons = document.querySelectorAll('.filter-btn');
@@ -1605,8 +1820,8 @@
       buttons.forEach((btn) => {
         const isActive = btn.dataset.filter === sector;
         btn.className = isActive
-          ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 text-zinc-950 font-semibold transition-colors cursor-pointer'
-          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer';
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-xs bg-zinc-100 text-zinc-950 font-semibold transition-colors cursor-pointer'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[#171A21] text-zinc-200 border border-[#2D3344] hover:bg-[#1F2430] transition-colors cursor-pointer';
       });
 
       applyDeploymentVisibility();
@@ -1656,15 +1871,41 @@
       }
     }
 
-    // Reviews, Ratings & Comments Controller
+    // Reviews, Ratings & Comments Controller (With Author-Only Edit Permission)
     const STORAGE_KEY = 'sts_client_reviews_v1';
     const DELETED_KEY = 'sts_deleted_reviews_v1';
+    const AUTHOR_TOKEN_KEY = 'sts_review_author_token_v1';
     const HOLD_DURATION_MS = 5000;
     let selectedRating = 5;
+    let editingReviewId = null;
+    let editingRating = 5;
+
+    function getCurrentAuthorToken() {
+      try {
+        let token = localStorage.getItem(AUTHOR_TOKEN_KEY);
+        if (!token) {
+          token = 'author_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
+          localStorage.setItem(AUTHOR_TOKEN_KEY, token);
+        }
+        return token;
+      } catch (e) {
+        if (!window.__stsFallbackAuthorToken) {
+          window.__stsFallbackAuthorToken = 'author_session_' + Date.now();
+        }
+        return window.__stsFallbackAuthorToken;
+      }
+    }
+
+    const CURRENT_AUTHOR_TOKEN = getCurrentAuthorToken();
+
+    function canCurrentUserEditReview(rev) {
+      return Boolean(rev && rev.authorToken && rev.authorToken === CURRENT_AUTHOR_TOKEN);
+    }
 
     const defaultReviews = [
       {
         id: 'rev-1',
+        authorToken: 'verified-client-1',
         name: 'Operations Management',
         org: 'Sora Lagos',
         rating: 5,
@@ -1673,6 +1914,7 @@
       },
       {
         id: 'rev-2',
+        authorToken: 'verified-client-2',
         name: 'Hotel Administration',
         org: 'Wellborn Hotels Lagos',
         rating: 5,
@@ -1681,6 +1923,7 @@
       },
       {
         id: 'rev-3',
+        authorToken: 'verified-client-3',
         name: 'Venue Operations Lead',
         org: 'Arami Lagos',
         rating: 5,
@@ -1689,6 +1932,7 @@
       },
       {
         id: 'rev-4',
+        authorToken: 'verified-client-4',
         name: 'Infrastructure & Systems Desk',
         org: 'EnL Consortium Lagos',
         rating: 5,
@@ -1767,6 +2011,70 @@
       return [...userList, ...defaultReviews].filter((rev) => !deletedSet.has(rev.id));
     }
 
+    function startEditReview(reviewId) {
+      const userList = readUserReviews();
+      const target = userList.find((r) => r.id === reviewId);
+      if (!target || !canCurrentUserEditReview(target)) {
+        showToast('Only the user who posted this comment can edit it.');
+        return;
+      }
+      editingReviewId = reviewId;
+      editingRating = Number(target.rating) || 5;
+      renderReviews();
+    }
+
+    function setEditRating(stars) {
+      editingRating = stars;
+      document.querySelectorAll('.edit-star-btn').forEach((btn) => {
+        const val = Number(btn.dataset.star);
+        const icon = btn.querySelector('i');
+        if (val <= stars) {
+          btn.classList.add('border-amber-400/60', 'bg-amber-400/10');
+          icon.className = 'fa-solid fa-star text-xs text-amber-400';
+        } else {
+          btn.classList.remove('border-amber-400/60', 'bg-amber-400/10');
+          icon.className = 'fa-regular fa-star text-xs text-zinc-500';
+        }
+      });
+    }
+
+    function cancelEditReview() {
+      editingReviewId = null;
+      renderReviews();
+    }
+
+    function saveEditedReview(event, reviewId) {
+      event.preventDefault();
+      const userList = readUserReviews();
+      const idx = userList.findIndex((r) => r.id === reviewId);
+      if (idx === -1 || !canCurrentUserEditReview(userList[idx])) {
+        showToast('Permission denied: only the original author can edit this review.');
+        editingReviewId = null;
+        renderReviews();
+        return;
+      }
+
+      const nameVal = (document.getElementById(`edit-name-${reviewId}`).value || '').trim();
+      const orgVal = (document.getElementById(`edit-org-${reviewId}`).value || '').trim() || 'Client Partner';
+      const commentVal = (document.getElementById(`edit-comment-${reviewId}`).value || '').trim();
+
+      if (!nameVal || !commentVal) return;
+
+      userList[idx] = {
+        ...userList[idx],
+        name: nameVal,
+        org: orgVal,
+        rating: editingRating,
+        comment: commentVal,
+        edited: true
+      };
+
+      writeUserReviews(userList);
+      editingReviewId = null;
+      renderReviews();
+      showToast('Your review has been updated.');
+    }
+
     function deleteReviewById(reviewId) {
       const userList = readUserReviews();
       const filteredUser = userList.filter((rev) => rev.id !== reviewId);
@@ -1777,6 +2085,9 @@
         if (!deletedIds.includes(reviewId)) {
           writeDeletedIds([...deletedIds, reviewId]);
         }
+      }
+      if (editingReviewId === reviewId) {
+        editingReviewId = null;
       }
       renderReviews();
       showToast('Comment deleted after 5s hold');
@@ -1876,39 +2187,107 @@
         return;
       }
 
-      container.innerHTML = reviews.map((rev) => `
-        <article class="review-card interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-sm font-bold text-white">${escapeHtml(rev.name)}</h4>
-              <span class="font-mono text-[11px] text-zinc-400">${escapeHtml(rev.org || 'Client Partner')}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="flex items-center gap-0.5" aria-label="${rev.rating} out of 5 stars">
-                ${renderStarIcons(Number(rev.rating) || 5)}
+      container.innerHTML = reviews.map((rev) => {
+        const isAuthor = canCurrentUserEditReview(rev);
+        const isEditing = isAuthor && editingReviewId === rev.id;
+
+        if (isEditing) {
+          const starsPickerHtml = [1, 2, 3, 4, 5].map((s) => `
+            <button
+              type="button"
+              onclick="setEditRating(${s})"
+              data-star="${s}"
+              class="edit-star-btn w-7 h-7 rounded-md bg-[#11141B] border ${s <= editingRating ? 'border-amber-400/60 bg-amber-400/10' : 'border-[#2D3344]'} flex items-center justify-center cursor-pointer"
+              aria-label="${s} Stars"
+            >
+              <i class="${s <= editingRating ? 'fa-solid fa-star text-xs text-amber-400' : 'fa-regular fa-star text-xs text-zinc-500'}"></i>
+            </button>
+          `).join('');
+
+          return `
+            <article class="review-card rounded-xl bg-[#171A21] border-2 border-amber-400/60 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                  <i class="fa-solid fa-pen-to-square mr-1"></i> Editing Your Review
+                </span>
+                <button type="button" onclick="cancelEditReview()" class="text-xs text-zinc-400 hover:text-white cursor-pointer">
+                  Cancel
+                </button>
               </div>
-              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#1E232E] border border-[#2E3546] text-zinc-300">
-                ${escapeHtml(rev.date || 'Recent')}
-              </span>
-              <button
-                type="button"
-                onmousedown="startHoldDelete(event, '${escapeHtml(rev.id)}')"
-                onmouseleave="cancelActiveHold()"
-                ontouchstart="startHoldDelete(event, '${escapeHtml(rev.id)}')"
-                class="secret-hold-btn no-print inline-flex items-center justify-center px-2 py-0.5 rounded bg-[#14171F] hover:border-rose-500/50 hover:text-rose-300 border border-[#2A2F3E] font-mono text-[10px] text-zinc-400 cursor-pointer"
-                aria-label="Click and hold for 5 seconds to delete comment"
-                title="Press and hold for 5 seconds to delete"
-              >
-                <span class="secret-hold-fill"></span>
-                <span class="secret-hold-label relative z-10">&bull;</span>
-              </button>
+              <form onsubmit="saveEditedReview(event, '${escapeHtml(rev.id)}')" class="space-y-3">
+                <div class="flex items-center gap-1.5">
+                  ${starsPickerHtml}
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input id="edit-name-${escapeHtml(rev.id)}" type="text" required value="${escapeHtml(rev.name)}" class="w-full px-3 py-1.5 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 focus:outline-none focus:border-zinc-200" />
+                  <input id="edit-org-${escapeHtml(rev.id)}" type="text" value="${escapeHtml(rev.org || '')}" class="w-full px-3 py-1.5 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 focus:outline-none focus:border-zinc-200" />
+                </div>
+                <textarea id="edit-comment-${escapeHtml(rev.id)}" rows="3" required class="w-full px-3 py-2 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs text-zinc-100 focus:outline-none focus:border-zinc-200 resize-none">${escapeHtml(rev.comment)}</textarea>
+                <div class="flex items-center justify-end gap-2">
+                  <button type="button" onclick="cancelEditReview()" class="px-3 py-1.5 rounded-lg bg-[#11141B] border border-[#2D3344] text-xs font-medium text-zinc-300 hover:text-white cursor-pointer">
+                    Cancel
+                  </button>
+                  <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-semibold cursor-pointer">
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </article>
+          `;
+        }
+
+        const editButtonHtml = isAuthor
+          ? `
+            <button
+              type="button"
+              onclick="startEditReview('${escapeHtml(rev.id)}')"
+              class="no-print inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1E232E] hover:bg-[#283040] border border-amber-400/40 text-[10px] font-semibold text-amber-300 transition-colors cursor-pointer"
+              title="Edit your review"
+            >
+              <i class="fa-solid fa-pen text-[9px]"></i>
+              <span>Edit</span>
+            </button>
+          `
+          : '';
+
+        return `
+          <article class="review-card interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="text-sm font-bold text-white">${escapeHtml(rev.name)}</h4>
+                  ${isAuthor ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-semibold text-emerald-300">You</span>' : ''}
+                </div>
+                <span class="text-[11px] font-medium text-zinc-400">${escapeHtml(rev.org || 'Client Partner')}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="flex items-center gap-0.5" aria-label="${rev.rating} out of 5 stars">
+                  ${renderStarIcons(Number(rev.rating) || 5)}
+                </div>
+                <span class="text-[10px] font-medium px-2 py-0.5 rounded bg-[#1E232E] border border-[#2E3546] text-zinc-300">
+                  ${escapeHtml(rev.date || 'Recent')}${rev.edited ? ' &bull; Edited' : ''}
+                </span>
+                ${editButtonHtml}
+                <button
+                  type="button"
+                  onmousedown="startHoldDelete(event, '${escapeHtml(rev.id)}')"
+                  onmouseleave="cancelActiveHold()"
+                  ontouchstart="startHoldDelete(event, '${escapeHtml(rev.id)}')"
+                  class="secret-hold-btn no-print inline-flex items-center justify-center px-2 py-0.5 rounded bg-[#14171F] hover:border-rose-500/50 hover:text-rose-300 border border-[#2A2F3E] text-[10px] text-zinc-400 cursor-pointer"
+                  aria-label="Click and hold for 5 seconds to delete comment"
+                  title="Press and hold for 5 seconds to delete"
+                >
+                  <span class="secret-hold-fill"></span>
+                  <span class="secret-hold-label relative z-10">&bull;</span>
+                </button>
+              </div>
             </div>
-          </div>
-          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-            "${escapeHtml(rev.comment)}"
-          </p>
-        </article>
-      `).join('');
+            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              "${escapeHtml(rev.comment)}"
+            </p>
+          </article>
+        `;
+      }).join('');
     }
 
     function submitReview(event) {
@@ -1916,6 +2295,7 @@
       const nameInput = document.getElementById('reviewer-name');
       const orgInput = document.getElementById('reviewer-org');
       const commentInput = document.getElementById('reviewer-comment');
+      const syncGoogleCheckbox = document.getElementById('sync-google-review');
 
       const name = (nameInput.value || '').trim();
       const org = (orgInput.value || '').trim() || 'Client Partner';
@@ -1928,6 +2308,7 @@
 
       const newReview = {
         id: `user-${Date.now()}`,
+        authorToken: CURRENT_AUTHOR_TOKEN,
         name,
         org,
         rating: selectedRating,
@@ -1938,15 +2319,21 @@
       const existing = readUserReviews();
       writeUserReviews([newReview, ...existing]);
 
+      if (syncGoogleCheckbox && syncGoogleCheckbox.checked) {
+        copyText(comment, 'Review posted & copied! Opening Google Review page...');
+        window.open(getGoogleReviewUrl(), '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('Thank you! Your review & rating have been posted.');
+      }
+
       nameInput.value = '';
       orgInput.value = '';
       commentInput.value = '';
+      if (syncGoogleCheckbox) syncGoogleCheckbox.checked = false;
       setRating(5);
       renderReviews();
-      showToast('Thank you! Your review & rating have been posted.');
     }
 
-    // Copy text using execCommand for iframe compatibility
     function copyText(text, message) {
       try {
         const textarea = document.createElement('textarea');
@@ -1960,7 +2347,7 @@
         document.body.removeChild(textarea);
         showToast(message || 'Copied to clipboard');
       } catch (err) {
-        showToast('Could not copy address');
+        showToast('Could not copy text');
       }
     }
 
@@ -1977,10 +2364,9 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2500);
+      }, 2800);
     }
 
-    // Scroll progress bar & active navigation highlight
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -2003,8 +2389,14 @@
       });
     }, { passive: true });
 
-    // Initialize star picker, reviews, and scroll reveal observer
     window.addEventListener('DOMContentLoaded', () => {
+      // Sync Google Review anchor URLs on load
+      const gUrl = getGoogleReviewUrl();
+      const headerLink = document.getElementById('google-review-header-link');
+      const formLink = document.getElementById('google-review-form-link');
+      if (headerLink) headerLink.href = gUrl;
+      if (formLink) formLink.href = gUrl;
+
       setRating(5);
       renderReviews();
 
