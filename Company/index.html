@@ -212,17 +212,30 @@
         );
     }
 
-    /* Frameless circular logo treatment with dark-surface blending */
+    /* Frameless circular logo treatment across all logos */
     .logo-badge-group {
-      display: inline-flex;
+      display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
       gap: 0.35rem;
     }
 
-    .logo-circle-frameless {
+    .logo-circle-frameless,
+    .logo-img,
+    img[src*="Logo" i],
+    img[src*="logo" i],
+    img[alt*="Logo" i] {
       border-radius: 9999px !important;
-      object-fit: cover;
+      object-fit: contain !important;
+      object-position: center center !important;
+      display: block !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      aspect-ratio: 1 / 1;
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
@@ -232,29 +245,29 @@
     }
 
     .logo-size-sm {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 2.5rem !important;
+      height: 2.5rem !important;
     }
 
     .logo-size-md {
-      width: 3.25rem;
-      height: 3.25rem;
+      width: 3.25rem !important;
+      height: 3.25rem !important;
     }
 
     .logo-size-lg {
-      width: 7rem;
-      height: 7rem;
+      width: 7rem !important;
+      height: 7rem !important;
     }
 
     .logo-size-intro {
-      width: 11.5rem;
-      height: 11.5rem;
+      width: 11.5rem !important;
+      height: 11.5rem !important;
     }
 
     @media (min-width: 640px) {
       .logo-size-intro {
-        width: 13rem;
-        height: 13rem;
+        width: 13rem !important;
+        height: 13rem !important;
       }
     }
 
@@ -267,6 +280,7 @@
       color: #E4E4E7;
       line-height: 1.2;
       text-align: center;
+      width: 100%;
     }
 
     /* Service Card Image Display */
@@ -399,7 +413,7 @@
       <div class="intro-logo-stage relative mb-9 flex items-center justify-center">
         <div class="intro-orbit-ring-outer"></div>
         <div class="intro-orbit-ring"></div>
-        <div class="relative z-10 p-2.5 rounded-full bg-[#131720]/90 shadow-2xl">
+        <div class="relative z-10 flex items-center justify-center">
           <img
             src="img/Logo (1).png"
             alt="Helix Tech Solutions Logo"
@@ -613,7 +627,6 @@
     <section id="overview" class="space-y-8 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-      <!--    <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">01 &amp; 02 Profile &amp; Direction</span> -->
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Executive Summary, Vision &amp; Mission</h2>
         </div>
         <span class="text-xs font-medium text-zinc-400">5+ Years Organizational Delivery</span>
@@ -682,7 +695,6 @@
       <div class="hash-panel rounded-xl border border-[#282E3D] p-6">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-xs uppercase tracking-wider text-zinc-100 font-semibold">Core Value Proposition</h3>
-         <!-- <span class="text-[11px] font-medium text-zinc-400">3 Strategic Pillars</span> -->
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div class="interactive-card rounded-lg bg-[#171A21] border border-[#282E3D] p-4 space-y-1.5">
@@ -714,14 +726,13 @@
     <section id="services" class="space-y-6 scroll-mt-24 reveal-item">
       <div class="border-b border-[#262B38] pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <!--<span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Technical Scope</span> -->
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-0.5">Core Services &amp; Technical Capabilities</h2>
         </div>
         <span class="text-xs font-medium text-zinc-400"></span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Service 3: Hospitality & Retail POS/ERP Ecosystems (Office operations setting with African-skinned professional) -->
+        <!-- Service 1 -->
         <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
           <div>
             <div class="service-image-frame">
@@ -785,7 +796,7 @@
           </div>
         </article>
 
-        <!-- Service 3: Hospitality & Retail POS/ERP Ecosystems (African-skinned professional imagery) -->
+        <!-- Service 3: Hospitality & Retail POS/ERP Ecosystems -->
         <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
           <div>
             <div class="service-image-frame">
@@ -881,7 +892,7 @@
           </div>
         </article>
 
-        <!-- Service 6: IT Governance & Standard Operating Procedures (SOPs) (African-skinned professional imagery) -->
+        <!-- Service 6 -->
         <article class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] overflow-hidden flex flex-col justify-between">
           <div>
             <div class="service-image-frame">
@@ -1247,7 +1258,7 @@
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div onclick="openDeploymentModal('Sora Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
+        <div onclick="openDeploymentModal('Sora Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center justify-center text-center gap-2 cursor-pointer">
           <div class="logo-badge-group">
             <img
               src="img/sora Lagos.png"
@@ -1261,7 +1272,7 @@
           <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
-        <div onclick="openDeploymentModal('Arami Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
+        <div onclick="openDeploymentModal('Arami Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center justify-center text-center gap-2 cursor-pointer">
           <div class="logo-badge-group">
             <img
               src="img/Arami Lagos.jpg"
@@ -1275,7 +1286,7 @@
           <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
-        <div onclick="openDeploymentModal('Brisk Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
+        <div onclick="openDeploymentModal('Brisk Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center justify-center text-center gap-2 cursor-pointer">
           <div class="logo-badge-group">
             <img
               src="img/brisk.webp"
@@ -1289,7 +1300,7 @@
           <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
-        <div onclick="openDeploymentModal('Wbar')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
+        <div onclick="openDeploymentModal('Wbar')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center justify-center text-center gap-2 cursor-pointer">
           <div class="logo-badge-group">
             <img
               src="img/wbar.webp"
@@ -1303,7 +1314,7 @@
           <span class="text-[10px] font-medium text-zinc-400 uppercase">Hospitality &amp; Dining</span>
         </div>
 
-        <div onclick="openDeploymentModal('Wellborn Hotels Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
+        <div onclick="openDeploymentModal('Wellborn Hotels Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center justify-center text-center gap-2 cursor-pointer">
           <div class="logo-badge-group">
             <img
               src="img/wellborn Hotels.png"
@@ -1317,7 +1328,7 @@
           <span class="text-[10px] font-medium text-zinc-400 uppercase">Hotel Infrastructure</span>
         </div>
 
-        <div onclick="openDeploymentModal('Blue Apple Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center text-center gap-2 cursor-pointer">
+        <div onclick="openDeploymentModal('Blue Apple Lagos')" class="interactive-card rounded-xl bg-[#171A21] border border-[#282E3D] p-3.5 flex flex-col items-center justify-center text-center gap-2 cursor-pointer">
           <div class="logo-badge-group">
             <img
               src="img/Blue apple Hotels.png"
@@ -1608,7 +1619,7 @@
       if (imgEl.dataset.fallbackApplied) return;
       imgEl.dataset.fallbackApplied = 'true';
       const badge = document.createElement('div');
-      badge.className = 'logo-size-intro rounded-full bg-gradient-to-br from-[#1D2230] to-[#12151E] border border-amber-400/40 flex flex-col items-center justify-center text-center';
+      badge.className = 'logo-size-intro rounded-full flex flex-col items-center justify-center text-center mx-auto bg-transparent';
       badge.innerHTML = '<span class="text-4xl font-bold text-white tracking-tight">STS</span><span class="text-[10px] font-semibold uppercase tracking-widest text-amber-400 mt-1">Simple Tech</span>';
       imgEl.replaceWith(badge);
     }
@@ -1797,7 +1808,7 @@
       wrapper.className = 'logo-badge-group';
 
       const circle = document.createElement('div');
-      circle.className = `${sizeClass} rounded-full flex items-center justify-center text-center text-[9px] font-semibold uppercase tracking-tight text-zinc-300 leading-tight bg-transparent`;
+      circle.className = `${sizeClass} rounded-full flex items-center justify-center mx-auto text-center text-[9px] font-semibold uppercase tracking-tight text-zinc-300 leading-tight bg-transparent`;
       circle.textContent = labelText;
 
       const caption = document.createElement('span');
@@ -2422,3 +2433,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
